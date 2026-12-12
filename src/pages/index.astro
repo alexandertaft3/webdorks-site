@@ -1,0 +1,361 @@
+---
+import Base from "../layouts/Base.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import Aurora from "../components/react/Aurora";
+import RotatingText from "../components/react/RotatingText";
+import Magnet from "../components/react/Magnet";
+import ClickSpark from "../components/react/ClickSpark";
+import CountUp from "../components/react/CountUp";
+import Mascot from "../components/Mascot.astro";
+import { site, mailto, yearsInBusiness } from "../site.config";
+
+const rotating = ["design & code", "simple & swift", "built to last", "easy to update"];
+
+const marquee = [
+  "Responsive",
+  "Accessible",
+  "Lightning fast",
+  "Secure by design",
+  "Nonprofit friendly",
+  "Search ready",
+  "Easy to update",
+  "Static & serverless",
+];
+
+const services = [
+  {
+    title: "Web design",
+    body: "Thoughtful, on-brand design that looks sharp on every screen, from a phone in a pocket to a 4K monitor.",
+    icon: "M4 5h16v11H4zM8 20h8M12 16v4",
+    span: "",
+  },
+  {
+    title: "Web development",
+    body: "Clean, standards-based code. From the first spec to launch day, we handle the hard parts so you don't have to.",
+    icon: "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14",
+    span: "",
+  },
+  {
+    title: "Modern static sites",
+    body: "Pre-built pages served from a global edge network. No database to breach, no plugins to patch, no server to babysit. Just speed.",
+    icon: "M13 2L4 14h7l-1 8 9-12h-7z",
+    span: "lg:col-span-2",
+  },
+  {
+    title: "Joomla, WordPress & Drupal",
+    body: "When lots of people publish every day, or you need members, events, donations or a shop, we build on proven open-source CMSs: custom themes, carefully chosen extensions and hardened installs.",
+    icon: "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5",
+    span: "lg:col-span-2",
+  },
+  {
+    title: "Hosting & care",
+    body: "We set hosting up properly and keep an eye on it, including core and extension updates for CMS sites. You always own your site and your domain.",
+    icon: "M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z",
+    span: "",
+  },
+  {
+    title: "Training & support",
+    body: "Be your own webmaster, or have us do it. Every launch includes personal training and real-human support.",
+    icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-3.9 3.6-7 8-7s8 3.1 8 7",
+    span: "",
+  },
+];
+
+const reasons = [
+  { title: "Fast", body: "A public-ready site in as few as 4–6 weeks, and pages that load before you can blink." },
+  { title: "Reliable", body: "Lean builds, hardened settings and updates applied promptly. Fewer things to break, or to break into." },
+  { title: "Beautiful", body: "Modern, polished design that makes a confident first impression, every time." },
+  { title: "Supported", body: "Personal training and a friendly dork on call. You'll never be left guessing." },
+  { title: "Mobile ready", body: "Responsive by default, so your site works beautifully on phones, tablets and desktops alike." },
+];
+
+const steps = [
+  { n: "01", title: "Listen", body: "We learn your goals, your audience and what success looks like for you." },
+  { n: "02", title: "Design", body: "We sketch, mock up and refine until it feels unmistakably like you." },
+  { n: "03", title: "Build", body: "We hand-craft a fast, accessible site and test it on real devices." },
+  { n: "04", title: "Launch", body: "We set up hosting and redirects so nothing gets lost in the move." },
+  { n: "05", title: "Support", body: "Training, tweaks and a friendly dork on call whenever you need one." },
+];
+
+const platforms = [
+  {
+    title: "Modern static site",
+    tag: "Fast, safe, low upkeep",
+    accent: "lime",
+    points: [
+      "Your content changes now and then, not every hour",
+      "Speed, security and low hosting costs matter most",
+      "Nothing on the server to log into or break into",
+      "Pre-built pages served from the edge, instantly",
+    ],
+  },
+  {
+    title: "Open-source CMS",
+    tag: "Joomla · WordPress · Drupal",
+    accent: "cyan",
+    points: [
+      "Many people write, edit and publish every day",
+      "You need members, events, forms, donations or a shop",
+      "Huge open-source ecosystems, no licence fees or lock-in",
+      "We harden, update and back it up, so it stays that way",
+    ],
+  },
+];
+---
+
+<Base>
+  <!-- ============ HERO ============ -->
+  <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20">
+    <div class="aurora-fallback absolute inset-0 -z-20" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10">
+      <Aurora client:only="react" />
+    </div>
+    <div class="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-b from-transparent to-ink" aria-hidden="true"></div>
+
+    <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_17rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div>
+        <p class="mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-4 py-1.5 text-sm backdrop-blur">
+          <span class="size-2 rounded-full bg-lime" aria-hidden="true"></span>
+          <span class="text-shine">Web design &amp; development · {site.location} · since {site.founded}</span>
+        </p>
+
+        <SplitHeading
+          as="h1"
+          text="Your website. Your budget. Our dorks."
+          highlight={["Our", "dorks."]}
+          class="max-w-4xl text-5xl leading-[1.02] font-bold sm:text-7xl xl:text-8xl"
+        />
+
+        <p class="mt-8 max-w-2xl text-lg text-muted sm:text-xl">
+          We design and build fast, beautiful, rock-solid websites for nonprofits and small businesses, from lean static
+          sites to full Joomla, WordPress and Drupal builds.
+        </p>
+
+        <p class="mt-6 font-display text-2xl font-medium sm:text-3xl">
+          <span class="text-muted">We do</span>
+          <span class="sr-only">design and code, simple and swift, built to last, and easy to update.</span>
+          <RotatingText client:only="react" words={rotating} className="ml-[0.3em] text-lime">
+            <span slot="fallback" class="ml-[0.3em] text-lime" aria-hidden="true">{rotating[0]}</span>
+          </RotatingText>
+        </p>
+
+        <div class="mt-12 flex flex-wrap items-center gap-4">
+          <Magnet client:visible>
+            <a
+              href={mailto()}
+              class="group inline-flex items-center gap-2 rounded-full bg-lime px-7 py-4 text-base font-semibold text-ink shadow-[0_0_40px_-8px] shadow-lime/60 transition hover:brightness-110"
+            >
+              Start a project
+              <svg viewBox="0 0 24 24" class="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </Magnet>
+          <a
+            href="#process"
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-7 py-4 text-base font-medium text-fg backdrop-blur transition hover:bg-white/10"
+            >See how we work</a
+          >
+        </div>
+      </div>
+      <Mascot class="mx-auto hidden w-full max-w-[20rem] lg:block" width={320} />
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <section aria-label="What every site includes" class="border-y border-line bg-surface/60 py-5">
+    <div class="marquee-mask flex overflow-hidden">
+      <ul class="marquee-track flex shrink-0 gap-10 pr-10 font-display text-lg whitespace-nowrap text-muted">
+        {
+          [...marquee, ...marquee].map((m, i) => (
+            <li class="flex items-center gap-10" aria-hidden={i >= marquee.length ? "true" : undefined}>
+              {m}
+              <span class="text-lime" aria-hidden="true">✦</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STORY ============ -->
+  <section id="story" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28 sm:py-36">
+    <div class="grid gap-14 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+      <div class="reveal">
+        <p class="mb-4 text-sm font-semibold tracking-widest text-lime uppercase">Our (brief) story</p>
+        <h2 class="text-4xl font-bold sm:text-5xl">A funny name. A serious craft.</h2>
+        <div class="mt-6 space-y-5 text-lg text-muted">
+          <p>
+            In {site.founded}, {site.founder} started The Web Dorks. Partly because the name and the domain were too
+            good to pass up, but mostly to give small businesses and nonprofits an easy, affordable way onto the web.
+          </p>
+          <p>
+            Your website is often the very first interaction people have with your organization. We make sure that first
+            impression is nothing less than great, and that it stays that way.
+          </p>
+          <p class="text-fg">{yearsInBusiness()} years later the mission hasn't changed. The tools have.</p>
+        </div>
+      </div>
+
+      <dl class="reveal grid grid-cols-2 gap-4">
+        <div class="spotlight col-span-2 rounded-3xl border border-line bg-surface p-8">
+          <dt class="text-sm text-muted">Building for the web</dt>
+          <dd class="mt-2 font-display text-6xl font-bold"><CountUp client:visible to={yearsInBusiness()} suffix="+" /> <span class="text-2xl text-muted">years</span></dd>
+        </div>
+        <div class="spotlight rounded-3xl border border-line bg-surface p-6">
+          <dt class="text-sm text-muted">Kickoff to launch</dt>
+          <dd class="mt-2 font-display text-4xl font-bold">4–6<span class="text-lg text-muted"> wks</span></dd>
+        </div>
+        <div class="spotlight rounded-3xl border border-line bg-surface p-6">
+          <dt class="text-sm text-muted">Platforms we build on</dt>
+          <dd class="mt-2 font-display text-4xl font-bold text-lime">4</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="relative scroll-mt-24 py-28 sm:py-36">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal max-w-2xl">
+        <p class="mb-4 text-sm font-semibold tracking-widest text-lime uppercase">What we do</p>
+        <h2 class="text-4xl font-bold sm:text-5xl">Everything your site needs. <span class="text-muted">Nothing it doesn't.</span></h2>
+      </div>
+
+      <ul class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {
+          services.map((s) => (
+            <li class:list={["spotlight reveal group rounded-3xl border border-line bg-surface p-8 transition-colors hover:border-white/15", s.span]}>
+              <span class="grid size-12 place-items-center rounded-2xl border border-line bg-surface-2 text-lime transition-transform group-hover:-translate-y-0.5 group-hover:rotate-[-4deg]">
+                <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={s.icon} />
+                </svg>
+              </span>
+              <h3 class="mt-6 text-xl font-semibold">{s.title}</h3>
+              <p class="mt-3 text-muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STATIC OR CMS ============ -->
+  <section id="platforms" class="relative isolate scroll-mt-24 overflow-hidden border-y border-line bg-surface/50 py-28 sm:py-36">
+    <div class="absolute top-0 left-1/2 -z-10 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-violet/15 blur-3xl" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal mx-auto max-w-3xl text-center">
+        <p class="mb-4 text-sm font-semibold tracking-widest text-lime uppercase">Static or CMS? We do both.</p>
+        <h2 class="text-4xl font-bold sm:text-5xl">The right tool, <span class="text-gradient">not the trendy one.</span></h2>
+        <p class="mt-6 text-lg text-muted">
+          We've built Joomla, WordPress and Drupal sites for years, and we build modern static sites too. We'll recommend
+          the one that fits how your team actually works, and set it up securely either way.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-4 md:grid-cols-2">
+        {
+          platforms.map((p) => (
+            <div
+              class:list={[
+                "spotlight reveal rounded-3xl border bg-ink/60 p-8 shadow-[0_0_80px_-30px]",
+                p.accent === "lime" ? "border-lime/30 shadow-lime/40" : "border-cyan/30 shadow-cyan/40",
+              ]}
+            >
+              <p class:list={["text-sm font-semibold", p.accent === "lime" ? "text-lime" : "text-cyan"]}>{p.tag}</p>
+              <h3 class="mt-2 text-2xl font-semibold">{p.title}</h3>
+              <p class="mt-6 text-sm text-muted">Best when:</p>
+              <ul class="mt-3 space-y-4">
+                {p.points.map((c) => (
+                  <li class="flex gap-3">
+                    <svg viewBox="0 0 24 24" class:list={["mt-0.5 size-5 shrink-0", p.accent === "lime" ? "text-lime" : "text-cyan"]} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="reveal mt-10 text-center text-muted">
+        Not sure which fits? <a href="#contact" class="font-medium text-fg underline decoration-lime underline-offset-4 hover:text-lime">That's what the first conversation is for.</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section id="why" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28 sm:py-36">
+    <div class="reveal max-w-2xl">
+      <p class="mb-4 text-sm font-semibold tracking-widest text-lime uppercase">Why The Web Dorks</p>
+      <h2 class="text-4xl font-bold sm:text-5xl">Five promises we keep.</h2>
+    </div>
+    <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      {
+        reasons.map((r, i) => (
+          <li class="spotlight reveal flex flex-col rounded-3xl border border-line bg-surface p-6">
+            <span class="font-display text-sm text-muted">0{i + 1}</span>
+            <h3 class="mt-10 text-2xl font-semibold">{r.title}</h3>
+            <p class="mt-3 text-sm text-muted">{r.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="scroll-mt-24 border-t border-line py-28 sm:py-36">
+    <div class="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1fr_1.4fr]">
+      <div class="reveal lg:sticky lg:top-32 lg:self-start">
+        <p class="mb-4 text-sm font-semibold tracking-widest text-lime uppercase">How we work</p>
+        <h2 class="text-4xl font-bold sm:text-5xl">Your vision. <span class="text-gradient">Our expertise.</span></h2>
+        <p class="mt-6 text-lg text-muted">
+          A passionate, design-and-development team that works as one. No jargon, no surprises, just a clear path from
+          idea to launch.
+        </p>
+      </div>
+      <ol class="relative space-y-4 before:absolute before:top-4 before:bottom-4 before:left-[2.25rem] before:w-px before:bg-gradient-to-b before:from-lime before:via-cyan before:to-violet">
+        {
+          steps.map((s) => (
+            <li class="reveal relative flex gap-6 rounded-3xl p-2">
+              <span class="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border border-line bg-surface-2 font-display font-semibold text-lime">
+                {s.n}
+              </span>
+              <div class="pt-2.5">
+                <h3 class="text-2xl font-semibold">{s.title}</h3>
+                <p class="mt-2 text-muted">{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="relative isolate scroll-mt-24 overflow-hidden px-6 py-32 sm:py-44">
+    <div class="aurora-fallback absolute inset-0 -z-10 rotate-180 opacity-70" aria-hidden="true"></div>
+    <div class="bg-grid absolute inset-0 -z-10 opacity-50" aria-hidden="true"></div>
+    <div class="reveal mx-auto max-w-4xl text-center">
+      <h2 class="text-5xl leading-[1.05] font-bold sm:text-7xl">
+        Let's build something <span class="text-gradient">great.</span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-muted">
+        Tell us about your organization and what you need. A real human dork will get back to you.
+      </p>
+      <div class="mt-12 flex flex-col items-center gap-5">
+        <ClickSpark client:visible>
+          <Magnet client:visible strength={0.25}>
+            <a
+              href={mailto()}
+              class="inline-flex items-center gap-3 rounded-full bg-lime px-9 py-5 text-lg font-semibold text-ink shadow-[0_0_60px_-10px] shadow-lime/70 transition hover:brightness-110"
+            >
+              <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z" /><path d="M4 7l8 6 8-6" /></svg>
+              Email {site.email}
+            </a>
+          </Magnet>
+        </ClickSpark>
+        <p class="text-sm text-muted">Prefer to talk first? Ask for a call in your email and we'll set one up.</p>
+      </div>
+    </div>
+  </section>
+</Base>

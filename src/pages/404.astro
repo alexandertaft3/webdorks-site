@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import SplitHeading from "../components/SplitHeading.astro";
+import Mascot from "../components/Mascot.astro";
+---
+
+<Base title="Page not found" noindex>
+  <section class="relative isolate grid min-h-[80svh] place-items-center overflow-hidden px-6 pt-28 text-center">
+    <div class="aurora-fallback absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+    <div>
+      <Mascot class="mx-auto mb-6 w-28 sm:w-36" width={144} eager />
+      <p class="font-display text-8xl font-bold text-gradient sm:text-9xl">404</p>
+      <SplitHeading as="h1" text="Even dorks get lost sometimes." class="mt-6 text-3xl font-bold sm:text-5xl" />
+      <p class="mx-auto mt-6 max-w-md text-muted">
+        The page you're after doesn't exist, or it lived on our old site. Let's get you back on track.
+      </p>
+      <a href="/" class="mt-10 inline-block rounded-full bg-lime px-7 py-4 font-semibold text-ink transition hover:brightness-110">
+        Back to home
+      </a>
+    </div>
+  </section>
+</Base>

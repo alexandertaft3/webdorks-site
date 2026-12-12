@@ -1,0 +1,21 @@
+# Old Joomla URLs -> new single-page sections (301 keeps search rankings).
+/index.php                      /             301
+/index.php/pages/about-us       /#story       301
+/pages/about-us                 /#story       301
+/index.php/pages/contact        /#contact     301
+/pages/contact                  /#contact     301
+/index.php/pages/portfolio      /             301
+/pages/portfolio                /             301
+/index.php/pages/pricing        /             301
+/pages/pricing                  /             301
+/index.php/pages/blog           /             301
+/pages/blog                     /             301
+/index.php/pages/*              /             301
+/pages/*                        /             301
+/index.php/features/*           /#services    301
+/features/*                     /#services    301
+/index.php/styles               /             301
+/styles                         /             301
+/index.php/client-login         /#contact     301
+/client-login                   /#contact     301
+/index.php/*                    /             301

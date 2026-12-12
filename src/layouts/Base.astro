@@ -1,0 +1,80 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../site.config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Web design & development for nonprofits and small businesses`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  foundingDate: String(site.founded),
+  founder: { "@type": "Person", name: site.founder },
+  areaServed: site.location,
+  description: site.description,
+  // Escape "<" so no value can ever close the <script> data block early.
+}).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#07060b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body class="min-h-dvh overflow-x-clip">
+    <a
+      href="#main"
+      class="sr-only z-[100] rounded-full bg-lime px-4 py-2 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >Skip to content</a
+    >
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Pause control for all moving content (WCAG 2.2.2). A real checkbox, so CSS-only effects pause even without JS. -->
+    <label
+      class="group fixed right-4 bottom-4 z-40 grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-surface-2/80 text-fg shadow-lg backdrop-blur-xl transition-[background-color] hover:bg-surface-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-lime motion-reduce:hidden"
+      title="Pause animations"
+    >
+      <input id="motion-pause" type="checkbox" class="peer sr-only" />
+      <span class="sr-only">Pause animations</span>
+      <svg viewBox="0 0 24 24" class="size-4 peer-checked:hidden" aria-hidden="true" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
+      <svg viewBox="0 0 24 24" class="hidden size-4 text-lime peer-checked:block" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+    </label>
+
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
