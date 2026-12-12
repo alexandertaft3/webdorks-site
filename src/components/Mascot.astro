@@ -1,0 +1,41 @@
+---
+// The Web Dorks mascot from the original site, cut out of its white background
+// (scripts/extract-mascot.mjs). Glow, sticker outline and float are CSS; the pointer tilt is
+// src/scripts/tilt.ts, which sets --rx / --ry through CSSOM, so no style attribute is emitted.
+import { Picture } from "astro:assets";
+import mascot from "../assets/mascot.png";
+
+interface Props {
+  class?: string;
+  /** Rendered width in CSS pixels at its largest; used for srcset sizing. */
+  width?: number;
+  /** Load immediately at high priority. Only for a use that is visible at every width; a
+   *  display:none image still downloads when eager, but not when lazy. */
+  eager?: boolean;
+}
+
+const { class: className = "", width = 360, eager = false } = Astro.props;
+// 1x, 2x (capped at the source size) and a half-size step, de-duplicated.
+const widths = [...new Set([Math.round(width / 2), width, width * 2].map((w) => Math.min(w, mascot.width)))];
+---
+
+<div class:list={["mascot relative isolate", className]} data-tilt aria-hidden="true">
+  <div class="mascot-glow absolute inset-[8%] -z-10 rounded-full"></div>
+  <div class="mascot-float">
+    <Picture
+      src={mascot}
+      alt=""
+      formats={["avif", "webp"]}
+      fallbackFormat="png"
+      widths={widths}
+      sizes={`${width}px`}
+      width={Math.min(width, mascot.width)}
+      height={Math.round((Math.min(width, mascot.width) * mascot.height) / mascot.width)}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+      decoding="async"
+      class="mascot-img h-auto w-full select-none"
+      draggable="false"
+    />
+  </div>
+</div>

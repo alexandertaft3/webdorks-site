@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #07060b;
+  --color-surface: #0f0d16;
+  --color-surface-2: #16131f;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-fg: #eeedf5;
+  --color-muted: #a7a3bb;
+  --color-lime: #c6f432;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-pink: #f472b6;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-gradient: gradient-pan 8s ease infinite;
+  --animate-shine: shine 4s linear infinite;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ink font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-lime text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-lime;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes shine {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+@keyframes word-in {
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(2rem) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Split-text heading (CSS only, no JS) ---------- */
+.split-in > .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em);
+  filter: blur(10px);
+  animation: word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.split-in > .w:nth-child(1) { animation-delay: 0.05s; }
+.split-in > .w:nth-child(2) { animation-delay: 0.13s; }
+.split-in > .w:nth-child(3) { animation-delay: 0.21s; }
+.split-in > .w:nth-child(4) { animation-delay: 0.29s; }
+.split-in > .w:nth-child(5) { animation-delay: 0.37s; }
+.split-in > .w:nth-child(6) { animation-delay: 0.45s; }
+.split-in > .w:nth-child(7) { animation-delay: 0.53s; }
+.split-in > .w:nth-child(8) { animation-delay: 0.61s; }
+.split-in > .w:nth-child(9) { animation-delay: 0.69s; }
+.split-in > .w:nth-child(10) { animation-delay: 0.77s; }
+.split-in > .w:nth-child(n + 11) { animation-delay: 0.85s; }
+
+/* ---------- Gradient & shiny text ---------- */
+.text-gradient {
+  background-image: linear-gradient(100deg, var(--color-lime), var(--color-cyan), var(--color-violet), var(--color-pink), var(--color-lime));
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: var(--animate-gradient);
+}
+.text-shine {
+  background-image: linear-gradient(110deg, var(--color-muted) 40%, #fff 50%, var(--color-muted) 60%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: var(--animate-shine);
+}
+
+/* ---------- Spotlight cards (pointer position set by src/scripts/spotlight.ts) ---------- */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgb(198 244 50 / 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.spotlight:hover::before,
+.spotlight:focus-within::before {
+  opacity: 1;
+}
+
+/* ---------- Scroll reveal (progressive: only where scroll-driven animations exist) ---------- */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* ---------- Grain + grid backdrop ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Static fallback behind the WebGL aurora (also what reduced-motion / no-WebGL users see) */
+.aurora-fallback {
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgb(139 92 246 / 0.45), transparent 70%),
+    radial-gradient(50% 45% at 55% 0%, rgb(34 211 238 / 0.35), transparent 70%),
+    radial-gradient(45% 40% at 85% 0%, rgb(198 244 50 / 0.28), transparent 70%);
+}
+
+/* Mobile menu built on <details>: hide the default marker */
+details.menu > summary { list-style: none; }
+details.menu > summary::-webkit-details-marker { display: none; }
+
+/* ---------- Marquee ---------- */
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  animation: var(--animate-marquee);
+}
+/* Static, fully readable list when motion is reduced or paused: wrap, drop the duplicate set and the edge fade. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask { mask-image: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; width: 100%; padding-inline: 1.5rem; white-space: normal; }
+  .marquee-track > [aria-hidden="true"] { display: none; }
+}
+:root:has(#motion-pause:checked) .marquee-mask { mask-image: none; }
+:root:has(#motion-pause:checked) .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; width: 100%; padding-inline: 1.5rem; white-space: normal; }
+:root:has(#motion-pause:checked) .marquee-track > [aria-hidden="true"] { display: none; }
+
+/* ---------- Mascot: glow, sticker outline, float and pointer tilt (src/scripts/tilt.ts) ---------- */
+.mascot-glow {
+  background: radial-gradient(closest-side, rgb(198 244 50 / 0.35), rgb(34 211 238 / 0.18) 55%, transparent 75%);
+  filter: blur(24px);
+}
+.mascot-float {
+  animation: float 6s ease-in-out infinite;
+}
+.mascot-img {
+  /* perspective() lives in the transform itself so the tilt reads as 3D on this nested element. */
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* White sticker edge plus a soft lime halo, following the cut-out's alpha. */
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)
+    drop-shadow(0 18px 30px rgb(0 0 0 / 0.55)) drop-shadow(0 0 28px rgb(198 244 50 / 0.25));
+}
+.mascot:hover .mascot-img {
+  transition-duration: 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float { animation: none; }
+  .mascot-img { transform: none; }
+}
+:root:has(#motion-pause:checked) .mascot-float { animation-play-state: paused; }
+:root:has(#motion-pause:checked) .mascot-img { transform: none; }
+
+/* ---------- Pause control: stop the looping CSS effects (JS islands listen separately) ---------- */
+:root:has(#motion-pause:checked) .text-gradient,
+:root:has(#motion-pause:checked) .text-shine {
+  animation-play-state: paused;
+}
+
+/* ---------- Respect reduced motion everywhere ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .split-in > .w { opacity: 1; transform: none; filter: none; animation: none; }
+  .reveal { animation: none !important; }
+}

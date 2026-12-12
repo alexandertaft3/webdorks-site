@@ -1,0 +1,33 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# secrets and local settings: never commit
+.env
+.env.*
+.dev.vars
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+*service-account*.json
+.claude/settings.local.json
+.claude/.cc-writes/
+CLAUDE.local.md
+
+# host tooling state
+.wrangler/
+.netlify/
+
+# review tooling output: browser-automation state and root-level screenshots
+.playwright-mcp/
+/*.png
+
+# OS / editor
+.DS_Store
+*.log

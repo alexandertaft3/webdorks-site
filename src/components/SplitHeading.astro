@@ -1,0 +1,23 @@
+---
+// Word-by-word blur-in heading (React Bits "Split Text" / "Blur Text" look), done in pure CSS:
+// no JS, no inline styles, and reduced-motion users get the plain heading.
+interface Props {
+  text: string;
+  as?: "h1" | "h2" | "h3";
+  class?: string;
+  /** Words (exact match, punctuation included) to paint with the animated gradient. */
+  highlight?: string[];
+}
+const { text, as: Tag = "h2", class: className = "", highlight = [] } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<Tag class:list={["split-in", className]}>
+  {
+    words.map((w) => (
+      <Fragment>
+        <span class:list={["w", highlight.includes(w) && "text-gradient"]}>{w}</span>{" "}
+      </Fragment>
+    ))
+  }
+</Tag>

@@ -1,0 +1,26 @@
+---
+// Wordmark with a "nerd glasses" glyph. Decorative SVG; the text carries the name.
+interface Props {
+  class?: string;
+  /** Unique per instance so the SVG gradient id is not duplicated on the page. */
+  id: string;
+}
+const { class: className = "", id } = Astro.props;
+const gid = `logo-g-${id}`;
+---
+
+<span class:list={["inline-flex items-center gap-2.5 font-display font-semibold tracking-tight", className]}>
+  <svg viewBox="0 0 40 20" class="h-5 w-10 shrink-0" aria-hidden="true" fill="none">
+    <defs>
+      <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#c6f432"></stop>
+        <stop offset="0.5" stop-color="#22d3ee"></stop>
+        <stop offset="1" stop-color="#8b5cf6"></stop>
+      </linearGradient>
+    </defs>
+    <rect x="2" y="3" width="14" height="13" rx="4" stroke={`url(#${gid})`} stroke-width="3"></rect>
+    <rect x="24" y="3" width="14" height="13" rx="4" stroke={`url(#${gid})`} stroke-width="3"></rect>
+    <path d="M16 8.5c1.2-1.6 6.8-1.6 8 0" stroke={`url(#${gid})`} stroke-width="3" stroke-linecap="round"></path>
+  </svg>
+  <span>the web dorks</span>
+</span>
